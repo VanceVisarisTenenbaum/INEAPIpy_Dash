@@ -6,7 +6,7 @@
     width: 100%;
     transition: all 0.3s ease;
     color: var(--text-primary);
-    mex-height: 300px;
+    max-height: 300px;
 
 }
 
@@ -73,11 +73,7 @@
 .radio-option input { display: none; }
 
 .radio-custom {
-    border: 2px solid var(--text-muted);
-    position: relative;
     flex-shrink: 0;
-    max-height: 250px;
-    overflow-y: auto;
 }
 
 .radio-option input:checked + .radio-custom {
