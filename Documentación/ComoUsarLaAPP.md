@@ -14,7 +14,7 @@ El proceso es el siguiente:
     2. Seleccionas al menos una Tabla o un par Variable Valor o ambos.
     * Puedes añadir pares variable valor utilizando el botón para añadir un nuevo par.
     * Puedes añadir operaciones utilizando el botón para añadir nuevo filtro.
-2. Cierras la pestaña de filtros.
+2. Cierras la pestaña de filtros (El icono arriba a la izquierda con tres barras horizontales, cada una más pequeña que la anterior, contando de arriba a abajo).
 3. Cargas las series utilizando el botón arriba a la derecha, encima de la tabla.
 4. Seleccionas las series:
     1. Click en la fila, aparece un contorno resaltando que ha sido seleccionada.
