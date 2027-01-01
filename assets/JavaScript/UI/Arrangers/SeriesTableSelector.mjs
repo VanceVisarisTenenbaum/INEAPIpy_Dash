@@ -30,12 +30,11 @@ function TableTitle(){
 }
 
 
-function Cell(data){
-    const comp = dash._html.Div({
+function Cell(data, extra_class = ''){
+    return dash._html.Div({
         'children': data,
-        'className': 'cell'
-    })
-    return comp;
+        'className': `cell ${extra_class}`.trim()
+    });
 }
 
 function TableHeader(){
@@ -95,14 +94,13 @@ function get_operation_name(op_id){
 }
 
 function serie_data_to_row(serie_data, row_lv1){
-    const data = [
-        get_operation_name(serie_data['FK_Operacion']),
-        '(' + serie_data['COD'] + ') ' + serie_data['Nombre'],
-        SelectGrafica(row_lv1),
-        SelectTipoGrafica(row_lv1),
-    ];
 
-    const cells = data.map(d => Cell(d));
+    const cells = [
+        Cell(get_operation_name(serie_data['FK_Operacion'])),
+        Cell('(' + serie_data['COD'] + ') ' + serie_data['Nombre']),
+        Cell(SelectGrafica(row_lv1), 'no-toggle'),
+        Cell(SelectTipoGrafica(row_lv1), 'no-toggle'),
+    ];
 
     const row = dash._html.Div({
         'children': cells,

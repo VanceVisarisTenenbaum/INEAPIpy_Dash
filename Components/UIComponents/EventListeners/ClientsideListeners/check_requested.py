@@ -26,6 +26,13 @@ def check_requested_event_listener():
             row_lv1='ALL',
             row_lv2='ALL'
         ),
+        state=UIM.io_generator(
+            "State", "value",
+            ui_type="Input",
+            ui_name="Operacion",
+            ui_subtype="Dropdown",
+            row_lv1="MATCH"
+        ),
         output=[
             UIM.io_generator(
                 'Output', 'data',

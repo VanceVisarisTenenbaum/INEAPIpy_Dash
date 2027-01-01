@@ -4,8 +4,8 @@ import ctx from '../Common/Functions/ctx_processing.mjs';
 import id_generator from '../Common/Functions/id_generator.mjs';
 import Logger from '../../Logger/logger.mjs';
 
-function get_valid_options(obj_type, obj_depend){
-    const data = get_from_requests_storage(obj_type, obj_depend);
+function get_valid_options(obj_type, obj_depend, op_id = null){
+    const data = get_from_requests_storage(obj_type, obj_depend, op_id);
     const options = extract_labels_values(data);
     return options;
 }
@@ -21,6 +21,7 @@ function add_options_to_input(client_dummy_storage){
 
 
     const input_ = client_dummy_storage['last_update'];
+    const op_id = client_dummy_storage["last_update_op"]
     const id_ = input_['Id'];
 
     logger.log(
@@ -43,11 +44,11 @@ function add_options_to_input(client_dummy_storage){
             id_['Fila Nivel 1'],
             row_lv2
         )
-        options = get_valid_options(output_type, input_['Valor']);
+        options = get_valid_options(output_type, input_['Valor'], op_id);
         dash_clientside.set_props(output_id, {'options': options});
     }
     var patch = new dash_clientside.Patch;
-    const patch_ = patch.assign(['last_updated'], -1).build();
+    const patch_ = patch.assign(['last_update'], -1).build();
     return patch_;
 }
 

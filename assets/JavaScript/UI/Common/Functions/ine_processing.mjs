@@ -8,6 +8,7 @@ function extract_label_value(INE_object, onlyId = false) {
         }
         return { label: INE_object['Nombre'], value: INE_object['Id'] };
     } else {
+        console.log(INE_object)
         throw new Error('INE_object must be an object.');
     }
 }

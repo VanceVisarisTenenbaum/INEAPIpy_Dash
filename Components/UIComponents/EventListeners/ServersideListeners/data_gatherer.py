@@ -53,14 +53,15 @@ def data_requesting_maker():
         'Serie': ['Data']
     }
     def request_process(input_name, input_value,
-                        requests_storage):
+                        requests_storage, op_id = None):
 
         obj_type = input_type_to_request_type_map[input_name]
         obj_depend = [input_value for _ in obj_type]
+
         # Same value for each object to request.
         requests_storage = RSM.get_object_loop(obj_type,
                                                obj_depend,
-                                               requests_storage)
+                                               requests_storage, op_id)
 
         return requests_storage
 
@@ -100,17 +101,20 @@ def data_requesting_maker():
     )
     def normal_request(server_dummy_storage, requests_storage, client_dummy_storage):
         input_ = DSM.get_last_update(server_dummy_storage)
+        op_id = DSM.get_last_update_op(server_dummy_storage)
         server_dummy_storage = DSM.reset_default_value(server_dummy_storage)
 
         input_type = input_['Input Type']
         input_val = input_['Valor']
         requests_storage = request_process(input_type, input_val,
-                                           requests_storage)
+                                           requests_storage, op_id)
 
         client_dummy_storage = DSM.add_update(
             input_,
             client_dummy_storage
         )
+
+        client_dummy_storage = DSM.add_update_op(op_id, client_dummy_storage)
         return server_dummy_storage, requests_storage, client_dummy_storage
 
     #añadir event listener botón series

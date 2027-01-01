@@ -7,7 +7,20 @@ function pop(lista, val){
 }
 
 
+let toggle_allowed = false;
+
+document.addEventListener('click', (event) => {
+    const row = event.target.closest('.data-row');
+    const ignored = event.target.closest('.no-toggle');
+    toggle_allowed = row !== null && ignored === null;
+}, true); // true = fase de captura
+
+
 function select_serie_switch(n_clicks, current_state, serie_val){
+
+    if (!toggle_allowed){
+        throw window.dash_clientside.PreventUpdate;
+    }
 
     const storage_id = JSON.stringify(id_generator('Storage', 'Dummy', 'Selected_Series'));
     let storage = SP.get_storage_content(storage_id);

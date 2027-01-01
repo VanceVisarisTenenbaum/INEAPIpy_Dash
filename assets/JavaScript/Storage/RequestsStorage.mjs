@@ -4,7 +4,7 @@ import Logger from '../Logger/logger.mjs';
 import id_generator from '../UI/Common/Functions/id_generator.mjs';
 
 const logger = new Logger();
-function get_from_requests_storage(obj_type, obj_depend=null){
+function get_from_requests_storage(obj_type, obj_depend=null, op_id=null){
     logger.log('Requested data from requests storage',
                ['Fuction', 'get_from_requests_storage'],
                'Info',
@@ -35,7 +35,18 @@ function get_from_requests_storage(obj_type, obj_depend=null){
         throw new Error('obj_type must be a valid value');
     }
 
-    const data = get(get(requests_storage, obj_type), obj_depend, null);
+    let data;
+    if (obj_type === "Valor"){
+        if (op_id === null){
+            throw new Error("If obj_type is Valor, op_id must be provided.")
+        }
+        data = get(get(requests_storage, obj_type), op_id, null);
+        if (data != null){
+            data = get(data, obj_depend, null)
+        }
+    } else {
+        data = get(get(requests_storage, obj_type), obj_depend, null);
+    }
     if (data === null){
         logger.log('Data not found',
                    ['Fuction', 'get_from_requests_storage'],

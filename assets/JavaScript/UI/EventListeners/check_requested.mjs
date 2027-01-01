@@ -11,7 +11,7 @@ import get from '../Common/Functions/dictionary_processing.mjs';
 const logger = new Logger();
 
 
-function check_requested(input_){
+function check_requested(input_, op_input){
 
 
     const id_ = ctx.get_triggered_id();
@@ -43,12 +43,14 @@ function check_requested(input_){
         return [ctx.no_update(), ctx.no_update()];
     }
 
-    const data = get_from_requests_storage(input_output_map[input_type], valor);
+    const data = get_from_requests_storage(input_output_map[input_type], valor, op_input);
+
 
     var patch = new dash_clientside.Patch;
 
     const out_ = {'Input Type': input_type, 'Valor': valor, 'Id': id_};
-    const _patch = patch.assign(['last_update'], out_).build();
+    const _patch = patch.assign(['last_update'], out_).assign(["last_update_op"], op_input).build();
+
     if (data != null){
         return [ctx.no_update(), _patch];
     }

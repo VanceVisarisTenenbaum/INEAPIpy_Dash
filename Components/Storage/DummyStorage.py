@@ -39,11 +39,15 @@ class DummyStorageManager(metaclass=SingletonMeta):
                                 ui_subtype=storage_type
                             ),
                             'session',
-                            data={'last_update': self.__default_value})
+                            data={'last_update': self.__default_value, "last_update_op": self.__default_value})
         return storage
 
     def add_update(self, name, dummy_storage):
         dummy_storage['last_update'] = name
+        return dummy_storage
+
+    def add_update_op(self, op_id, dummy_storage):
+        dummy_storage["last_update_op"] = op_id
         return dummy_storage
 
     def set_random_number(self, dummy_storage):
@@ -52,6 +56,9 @@ class DummyStorageManager(metaclass=SingletonMeta):
 
     def get_last_update(self, dummy_storage):
         return dummy_storage['last_update']
+
+    def get_last_update_op(self, dummy_storage):
+        return dummy_storage["last_update_op"]
 
     def namer(self, select_name, row_lv1, row_lv2=None):
         text = str(select_name)

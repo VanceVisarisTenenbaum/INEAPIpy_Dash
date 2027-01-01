@@ -123,10 +123,13 @@ class RequestsStorageManager(metaclass=SingletonMeta):
         requests_storage['Variable'][op_id] = variables
         return requests_storage
 
-    def __add_var_vals(self, var_id, requests_storage):
+    def __add_var_vals(self, var_id, op_id, requests_storage):
         self.__check_type(var_id, 'VariableValor')
-        valores = self.SSM.INE.get_values_(var_id)
-        requests_storage['Valor'][var_id] = valores
+        valores = self.SSM.INE.get_values_(var_id, None, op_id)
+        val_op = requests_storage["Valor"].get(op_id)
+        if val_op is None:
+            requests_storage["Valor"][op_id] = dict()
+        requests_storage['Valor'][op_id][var_id] = valores
         return requests_storage
 
     def get_series(self, filtering_dict):
@@ -165,7 +168,7 @@ class RequestsStorageManager(metaclass=SingletonMeta):
         ]
         return data_list
 
-    def get_obj(self, obj_type: str, obj_depend: int, requests_storage):
+    def get_obj(self, obj_type: str, obj_depend: int, requests_storage, op_id: int | None = None):
         """
         Gets the requested INE objects. Makes the request if it hadn't.
 
@@ -195,7 +198,15 @@ class RequestsStorageManager(metaclass=SingletonMeta):
         self.__check_type(obj_depend, 'Getting requested INE objects.')
         self.__check_literal(obj_type, 'Getting requested INE objects.')
 
+        if obj_type == "Valor":
+            if op_id is None:
+                raise TypeError("For Valor, op_id must be provided.")
+
         data = requests_storage.get(obj_type).get(obj_depend, None)
+        if obj_type == "Valor":
+            data = requests_storage.get(obj_type).get(op_id, None)
+            if data is not None:
+                data = data.get(obj_depend, None)
 
         if data is None:
             if obj_type == 'Tabla':
@@ -211,6 +222,7 @@ class RequestsStorageManager(metaclass=SingletonMeta):
             elif obj_type == 'Valor':
                 requests_storage = self.__add_var_vals(
                     obj_depend,
+                    op_id,
                     requests_storage
                 )
             elif obj_type == 'Serie':
@@ -219,12 +231,15 @@ class RequestsStorageManager(metaclass=SingletonMeta):
             elif obj_type in ['Periodo', 'Data']:
                 raise ValueError('Pendiente de actualizar.')
 
-            data = requests_storage.get(obj_type).get(obj_depend, None)
+
+        data = requests_storage.get(obj_type).get(obj_depend, None)
+        if obj_type == "Valor":
+            data = requests_storage.get(obj_type).get(op_id).get(obj_depend, None)
         return data, requests_storage
 
     def get_object_loop(self,
                         obj_type_list: list, obj_depend_list: list,
-                        requests_storage):
+                        requests_storage, op_id = None):
         """
         Makes a requests for each obj_type and stores the result. Returns the storage.
 
@@ -253,7 +268,7 @@ class RequestsStorageManager(metaclass=SingletonMeta):
             raise ValueError('Both list must be of the same length.')
 
         for obj_type, obj_depend in zip(obj_type_list, obj_depend_list, strict=True):
-            _, requests_storage = self.get_obj(obj_type, obj_depend, requests_storage)
+            _, requests_storage = self.get_obj(obj_type, obj_depend, requests_storage, op_id)
         return requests_storage
 
 
