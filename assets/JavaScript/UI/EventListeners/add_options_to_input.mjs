@@ -3,6 +3,7 @@ import get_from_requests_storage from '../../Storage/RequestsStorage.mjs';
 import ctx from '../Common/Functions/ctx_processing.mjs';
 import id_generator from '../Common/Functions/id_generator.mjs';
 import Logger from '../../Logger/logger.mjs';
+import mostrar_notificacion from "../Notifiers/simple_notifier.mjs"
 
 function get_valid_options(obj_type, obj_depend, op_id = null){
     const data = get_from_requests_storage(obj_type, obj_depend, op_id);
@@ -45,6 +46,9 @@ function add_options_to_input(client_dummy_storage){
             row_lv2
         )
         options = get_valid_options(output_type, input_['Valor'], op_id);
+        if (options.length === 0){
+            mostrar_notificacion("No hay resultados para la " + input_["Input Type"] + " que acaba de seleccionar.")
+        }
         dash_clientside.set_props(output_id, {'options': options});
     }
     var patch = new dash_clientside.Patch;
